@@ -1,0 +1,28 @@
+# Qt / C++ 编译产物
+*.o
+*.obj
+*.exe
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+moc_predefs.h
+Makefile
+*.pro.user
+.qmake.stash
+
+# CMake
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# macOS
+*.app
+.DS_Store
+
+# IDE
+*.swp
+*.swo
+.vscode/
+.idea/

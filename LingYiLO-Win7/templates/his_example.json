@@ -1,0 +1,35 @@
+{
+  "id": "his-example-001",
+  "name": "示例HIS-门诊患者信息",
+  "system_type": "HIS",
+  "process_name": "NHISClient.exe",
+  "window_class": "",
+  "title_pattern": "门诊|病历|患者",
+  "is_enabled": true,
+  "fields": [
+    {"id": "name",       "label": "姓名",   "required": true,  "ai_hint": "患者姓名",   "locate": {"method": "ocr", "params": {}}},
+    {"id": "gender",     "label": "性别",   "required": true,  "ai_hint": "男/女",      "locate": {"method": "ocr", "params": {}}},
+    {"id": "age",        "label": "年龄",   "required": true,  "ai_hint": "年龄数字",   "locate": {"method": "ocr", "params": {}}},
+    {"id": "cardNo",     "label": "门诊号", "required": true,  "ai_hint": "就诊卡号/门诊号", "locate": {"method": "ocr", "params": {}}},
+    {"id": "diagnosis",  "label": "诊断",   "required": false, "ai_hint": "临床诊断",   "locate": {"method": "ocr", "params": {}}}
+  ],
+  "message_configs": [
+    {
+      "id": "general_summary",
+      "name": "综合分析",
+      "description": "对当前患者信息进行综合分析，给出临床辅助建议",
+      "level": "info",
+      "type": "default_message",
+      "enabled": true
+    }
+  ],
+  "ai_context": {
+    "scene": "门诊",
+    "system_prompt": "你是一个专业的临床辅助AI，请根据屏幕截图中的患者信息进行分析，返回JSON格式结果。",
+    "output_schema": {
+      "messages": [{"id": "string", "name": "string", "message": "string", "level": "info|warning|error"}],
+      "suggestions": ["string"],
+      "raw_text": "string"
+    }
+  }
+}

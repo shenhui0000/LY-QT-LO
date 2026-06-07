@@ -1,0 +1,8 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/">
+    <file>icons/app.png</file>
+    <file>icons/ball_icon.png</file>
+    <file>icons/wordmark.png</file>
+  </qresource>
+</RCC>
